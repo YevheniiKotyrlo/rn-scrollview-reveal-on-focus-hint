@@ -57,7 +57,7 @@ main() {
     read_device_property abi ro.product.cpu.abi
     echo "device: ${model}, Android ${release} (API ${sdk}), ${abi}"
     [[ "${sdk}" =~ ^[0-9]+$ ]] || fail_step "the device's API level reads \"${sdk}\""
-    ((sdk >= 26)) || fail_step "Android ${release} (API ${sdk}) has no View.setRevealOnFocusHint; it takes API 26 or later"
+    ((sdk >= 26)) || fail_step "Android ${release} (API ${sdk}): the reproducer takes Android 8.0 (API 26) or later, whose ScrollView reads View.getRevealOnFocusHint"
 
     local install_output react_native_version
     install_output="$(cd "${app}" && yarn install --frozen-lockfile --non-interactive 2>&1)" ||

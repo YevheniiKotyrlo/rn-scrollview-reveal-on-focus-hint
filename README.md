@@ -2,7 +2,7 @@
 
 React Native 0.90.0-nightly-20261128-32260ddbe, from the [React Native reproducer template](https://github.com/react-native-community/reproducer-react-native). `App.tsx` renders a ScrollView whose content is a 5000-point spacer above a `TextInput`. A second after it mounts, the app calls `RevealHint.preferNotToReveal` (`ReproducerApp/android/app/src/main/java/com/reproducerapp/RevealHintModule.kt`), which calls `View.setRevealOnFocusHint(false)` on the TextInput's view, then focuses the TextInput with `focus()`, and a second and a half later shows the ScrollView's offset before and after the focus.
 
-`setRevealOnFocusHint(false)` asks the view's ancestors not to bring it into view when it takes the focus, and Android's `ScrollView` reads it before scrolling to a focused child (https://developer.android.com/reference/android/view/View#setRevealOnFocusHint(boolean)), so the ScrollView stays at its top.
+`setRevealOnFocusHint(false)` asks the view's ancestors not to bring it into view when it takes the focus, and Android's `ScrollView` reads it before scrolling to a focused child (https://developer.android.com/reference/android/view/View#setRevealOnFocusHint(boolean)), so the ScrollView should stay at its top.
 
 ## Steps
 

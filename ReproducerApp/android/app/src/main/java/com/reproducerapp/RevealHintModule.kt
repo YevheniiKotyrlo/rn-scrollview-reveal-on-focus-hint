@@ -15,7 +15,7 @@ class RevealHintModule(context: ReactApplicationContext) : ReactContextBaseJavaM
   fun preferNotToReveal(nativeId: String, promise: Promise) {
     UiThreadUtil.runOnUiThread {
       if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-        promise.reject("E_API", "View.setRevealOnFocusHint takes API 26 or later")
+        promise.reject("E_API", "the reproducer takes Android 8.0 (API 26) or later, whose ScrollView reads View.getRevealOnFocusHint")
         return@runOnUiThread
       }
       val root = reactApplicationContext.currentActivity?.window?.decorView
